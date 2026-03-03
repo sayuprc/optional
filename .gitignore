@@ -1,0 +1,30 @@
+# Development files (not included in packagist distribution)
+/vendor/
+/composer.lock
+/phpunit.xml
+/.phpunit.cache
+/coverage/
+/.mise.local.toml
+
+# IDE files
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+/.docker/
+
+# Test files
+/build/
+/.php-cs-fixer.cache
+/.php-cs-fixer.php
+
+# Temporary files
+/tmp/
+*.log
