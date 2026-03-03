@@ -1,0 +1,16 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: optional-php
+    volumes:
+      - .:/app
+      - vendor:/app/vendor
+    working_dir: /app
+    command: tail -f /dev/null
+    stdin_open: true
+    tty: true
+
+volumes:
+  vendor:

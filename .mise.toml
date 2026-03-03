@@ -1,0 +1,51 @@
+# mise configuration for PHP Optional library
+[tools]
+php = "8.4"
+
+[env]
+COMPOSE_PROJECT_NAME = "optional"
+PHP_VERSION = "8.4"
+
+[tasks.install]
+description = "Install dependencies"
+run = "docker compose run --rm php composer install"
+
+[tasks.update]
+description = "Update dependencies"
+run = "docker compose run --rm php composer update"
+
+[tasks.test]
+description = "Run tests"
+run = "docker compose run --rm php vendor/bin/phpunit"
+
+[tasks.test-coverage]
+description = "Run tests with coverage"
+run = "docker compose run --rm php vendor/bin/phpunit --coverage-html coverage"
+
+[tasks.shell]
+description = "Open PHP shell in container"
+run = "docker compose exec php bash"
+
+[tasks.php]
+description = "Run PHP command in container"
+run = "docker compose run --rm php php"
+
+[tasks.composer]
+description = "Run composer command"
+run = "docker compose run --rm php composer"
+
+[tasks.up]
+description = "Start Docker containers"
+run = "docker compose up -d"
+
+[tasks.down]
+description = "Stop Docker containers"
+run = "docker compose down"
+
+[tasks.build]
+description = "Build Docker containers"
+run = "docker compose build"
+
+[tasks.clean]
+description = "Clean up Docker resources"
+run = "docker compose down -v && rm -rf vendor composer.lock"
